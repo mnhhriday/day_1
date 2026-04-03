@@ -1,0 +1,28 @@
+#include<stdio.h>
+#include<stdlib.h>
+struct node{
+    int data;
+    struct node *link;
+};
+void at_the_end(struct node *head,int data);
+int main(){
+   struct node *head=(struct node*)malloc(sizeof(struct node));
+   head->data=56;
+   head->link=NULL;
+
+    at_the_end(head,67);
+    printf("fisrt:%d second:%d",head->data,head->link->data);
+}
+void at_the_end(struct node *head,int data){
+    struct node *ptr,*temp;
+    ptr=head;
+    temp=(struct node*)malloc(sizeof(struct node));
+    temp->data =data;
+    temp->link=NULL;
+    while(ptr->link!=NULL){
+        ptr=ptr->link;
+    }
+    ptr->link=temp;
+
+
+}
